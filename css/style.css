@@ -2030,3 +2030,209 @@ body > * { position: relative; z-index: 1; }
   .hero-visual::before { width: 94%; height: 330px; }
   .hero-visual::after { width: 90%; height: 310px; }
 }
+
+/* ==========================================
+   ESTHERAY MOBILE HERO — FINAL RESPONSIVE FIX
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    /* Prevent hero content from creating horizontal overflow */
+    .hero {
+        width: 100%;
+        min-height: auto;
+        padding: 36px 0 28px;
+        overflow: clip;
+    }
+
+    .hero .container {
+        width: min(100% - 36px, 100%);
+        max-width: 100%;
+        margin-inline: auto;
+    }
+
+    /* Stack hero text and portrait vertically */
+    .hero-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        width: 100%;
+        align-items: start;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    /* Smaller heading with natural wrapping */
+    .hero h1 {
+        font-size: clamp(2.25rem, 10vw, 3.2rem);
+        line-height: 1.08;
+        letter-spacing: -1.8px;
+        margin: 14px 0 18px;
+        overflow-wrap: anywhere;
+    }
+
+    .hero h1 span {
+        display: block;
+        white-space: normal;
+    }
+
+    /* Allow role text to wrap naturally */
+    .hero-role {
+        font-size: 0.88rem;
+        line-height: 1.7;
+        margin-bottom: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .role-rotator {
+        white-space: normal;
+    }
+
+    .hero-description {
+        width: 100%;
+        max-width: 100%;
+        font-size: 0.94rem;
+        line-height: 1.75;
+        margin-bottom: 18px;
+    }
+
+    /* Comfortable mobile buttons */
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+        margin: 22px 0;
+    }
+
+    .hero-buttons .btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        min-height: 50px;
+        box-sizing: border-box;
+    }
+
+    /* Portrait section */
+    .hero-visual {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        height: auto;
+        padding: 12px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: visible;
+    }
+
+    .hero-image-frame.portrait-frame {
+        width: min(82vw, 310px);
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 1165 / 1350;
+        margin-inline: auto;
+    }
+
+    .portrait-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 17%;
+    }
+
+    /* Scale down decorative shapes around the portrait */
+    .hero-visual::before {
+        width: min(95%, 330px);
+        height: 310px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) rotate(3deg);
+    }
+
+    .hero-visual::after {
+        width: min(90%, 300px);
+        height: 290px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) rotate(-3deg);
+    }
+
+    .hero-visual .visual-decoration {
+        width: min(95%, 320px);
+        height: 300px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    /* Bottom hero links */
+    .hero-bottom {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 24px;
+        padding-top: 18px;
+    }
+}
+
+/* Extra-small phones */
+@media (max-width: 380px) {
+
+    .hero .container {
+        width: calc(100% - 28px);
+    }
+
+    .hero h1 {
+        font-size: 2.15rem;
+        letter-spacing: -1.4px;
+    }
+
+    .hero-role {
+        font-size: 0.82rem;
+    }
+
+    .hero-image-frame.portrait-frame {
+        width: min(82vw, 280px);
+    }
+
+    .hero-buttons .btn {
+        padding-inline: 16px;
+    }
+}
+
+/* Reduce excessive animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .hero *,
+    .hero *::before,
+    .hero *::after {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* MOBILE HERO: MOVE PORTRAIT ABOVE INTRODUCTION */
+@media (max-width: 600px) {
+    .hero-layout {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .hero-visual {
+        order: -1 !important;
+        width: 100% !important;
+    }
+
+    .hero-content {
+        order: 1 !important;
+        width: 100% !important;
+    }
+}
