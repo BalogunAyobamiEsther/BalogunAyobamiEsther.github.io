@@ -1,4 +1,4 @@
-
+﻿
 document.addEventListener("DOMContentLoaded", () => {
   const menuToggle=document.querySelector(".menu-toggle");
   const navLinks=document.querySelector(".nav-links");
@@ -81,13 +81,35 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener('pointerdown',makeRipple,{passive:true});
 
   document.querySelectorAll(".current-year").forEach(el=>el.textContent=new Date().getFullYear());
-  // Homepage section-aware active anchor for in-page links only.
-  const sections=document.querySelectorAll("main section[id]");
-  const anchorLinks=[...navigationItems].filter(a=>(a.getAttribute("href")||"").startsWith("#"));
-  if("IntersectionObserver" in window&&sections.length&&anchorLinks.length){
-    const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-      if(entry.isIntersecting)anchorLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id));
-    }),{rootMargin:"-28% 0px -62% 0px"});
-    sections.forEach(section=>sectionObserver.observe(section));
+  // Homepage scrollspy: highlight the navigation item matching the visible homepage section.
+  if(page==="index.html"){
+    const sectionNavMap={
+      home:"index.html",
+      about:"about.html",
+      research:"research.html",
+      projects:"projects.html",
+      journey:"journey.html",
+      writing:"blog.html",
+      teaching:"speaking.html",
+      contact:"contact.html"
+    };
+    const homeSections=document.querySelectorAll("main section[id]");
+    if("IntersectionObserver" in window&&homeSections.length){
+      const homeObserver=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(!entry.isIntersecting)return;
+          const targetHref=sectionNavMap[entry.target.id];
+          if(!targetHref)return;
+          navigationItems.forEach(link=>{
+            const isCurrent=link.getAttribute("href")===targetHref;
+            link.classList.toggle("active",isCurrent);
+            if(isCurrent)link.setAttribute("aria-current","location");
+            else link.removeAttribute("aria-current");
+          });
+        });
+      },{rootMargin:"-28% 0px -62% 0px"});
+      homeSections.forEach(section=>homeObserver.observe(section));
+    }
   }
 });
+

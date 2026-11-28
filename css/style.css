@@ -2236,3 +2236,8 @@ body > * { position: relative; z-index: 1; }
         width: 100% !important;
     }
 }
+
+/* Spacing for homepage About Me button */
+.section.about .section-heading .btn {
+    margin-top: 20px;
+}
